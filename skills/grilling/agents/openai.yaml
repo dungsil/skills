@@ -1,0 +1,3 @@
+interface:
+  display_name: "Grilling"
+  short_description: "한 번에 하나씩 질문해 계획과 사고를 치밀하게 검증하며 용어집과 ADR을 함께 작성"

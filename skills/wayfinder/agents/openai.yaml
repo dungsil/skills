@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wayfinder"
+  short_description: "거대한 작업을 이슈 트래커의 공유 의사결정 맵으로 계획·해결"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dunsetup"
+  short_description: "프로젝트 초기 작업 지침(AGENTS.md) 및 스킬 환경 설정"
+policy:
+  allow_implicit_invocation: false

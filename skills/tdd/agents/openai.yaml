@@ -1,0 +1,3 @@
+interface:
+  display_name: "TDD"
+  short_description: "이음새 기반 레드-그린 테스트 주도 개발"

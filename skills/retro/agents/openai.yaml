@@ -1,0 +1,5 @@
+interface:
+  display_name: "Retro"
+  short_description: "코딩 세션을 회고하여 에이전트 작업 환경 개선안 도출"
+policy:
+  allow_implicit_invocation: false

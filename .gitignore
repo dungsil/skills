@@ -1,0 +1,23 @@
+# Orca / local agent runtime state
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/workflow/
+.claude/
+.cursor/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Temp / scratch
+*.tmp
+*.log

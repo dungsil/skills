@@ -1,0 +1,3 @@
+interface:
+  display_name: "Diagnosing Bugs"
+  short_description: "촘촘한 피드백 루프 기반 난해한 버그 및 성능 회귀 진단"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "도메인 모델을 구축하고 용어집과 ADR을 정교화"

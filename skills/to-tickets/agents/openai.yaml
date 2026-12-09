@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Tickets"
+  short_description: "계획이나 스펙을 블로킹 의존성이 있는 예광탄 티켓들로 분할"
+policy:
+  allow_implicit_invocation: false

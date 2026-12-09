@@ -1,0 +1,3 @@
+interface:
+  display_name: "Code Review"
+  short_description: "코딩 표준 축과 스펙 충실도 축의 병렬 2축 코드 리뷰"

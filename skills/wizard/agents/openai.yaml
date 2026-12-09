@@ -1,0 +1,3 @@
+interface:
+  display_name: "Wizard"
+  short_description: "수작업 셋업·마이그레이션을 안내하는 대화형 bash 위저드 생성"

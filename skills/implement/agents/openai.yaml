@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement"
+  short_description: "스펙이나 티켓을 TDD로 구현하고 코드 리뷰 수행, 스펙은 티켓 그래프로 병렬 구현"
+policy:
+  allow_implicit_invocation: false

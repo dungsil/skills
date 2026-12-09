@@ -1,0 +1,5 @@
+interface:
+  display_name: "Improve Codebase Architecture"
+  short_description: "코드베이스 심화 기회를 시각 리포트로 도출하고 구체화"
+policy:
+  allow_implicit_invocation: false

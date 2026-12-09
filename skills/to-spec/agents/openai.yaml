@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Spec"
+  short_description: "현재 논의 내용을 스펙으로 정리해 이슈 트래커에 게시"
+policy:
+  allow_implicit_invocation: false
