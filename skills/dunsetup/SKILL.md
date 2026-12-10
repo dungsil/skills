@@ -51,7 +51,7 @@ metadata:
 
 **커밋 메시지.** 사용자에게 묻지 않습니다. commitlint 설정(`commitlint.config.*`, `.commitlintrc*`, `package.json`의 `commitlint` 필드)이나 `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`에 커밋 메시지 규칙이 있으면 그 규칙을 사용하세요. 없으면 시드의 기본 규칙을 사용합니다.
 
-**PR 본문 템플릿.** 사용자에게 묻지 않습니다. 저장소에 PR/MR 템플릿(루트·`.github/`·`.gitea/`·`.forgejo/`·`docs/`의 `PULL_REQUEST_TEMPLATE.md`(대소문자 무관), `.github/PULL_REQUEST_TEMPLATE/`, GitLab의 `.gitlab/merge_request_templates/`)이 있으면 그 템플릿을 사용하세요. 없으면 시드의 기본 템플릿을 사용합니다.
+**PR 본문 템플릿.** 사용자에게 묻지 않습니다. 저장소에 PR/MR 템플릿(루트·`.github/`·`.gitea/`·`.forgejo/`·`docs/`의 `PULL_REQUEST_TEMPLATE.md`(대소문자 무관), `.github/PULL_REQUEST_TEMPLATE/`, GitLab의 `.gitlab/merge_request_templates/`)이 있으면 그 템플릿을 사용하세요. 없으면 시드의 기본 템플릿을 사용하고, 5단계에서 이슈 트래커 호스트의 PR/MR 템플릿 파일로도 작성합니다.
 
 ### 2. 탐색 결과 제시 및 질문
 
@@ -91,6 +91,7 @@ metadata:
 - `AGENTS.md`에 추가·갱신할 `workflow` 스킬 탐색 포인터
 - `.agents/skills/workflow/SKILL.md` 본문
 - `.agents/skills/workflow/references/issue-tracker.md`, `.agents/skills/workflow/references/issue-labels.md`, `.agents/skills/workflow/references/triage.md`, `.agents/skills/workflow/references/pull-request.md`(기존 PR/MR 템플릿이 없을 때), `.agents/skills/workflow/references/agent-brief.md`, `.agents/skills/workflow/references/out-of-scope.md` 본문
+- 호스트 PR/MR 템플릿 파일 경로와 본문(기존 PR/MR 템플릿이 없고 이슈 트래커가 GitHub, GitLab, Forgejo/Gitea일 때)
 
 `issue-labels.md` 초안은 시드의 스킬 표준 이름만 보여주세요. 레거시 라벨 열은 다음 단계에서 붙입니다.
 
@@ -148,6 +149,15 @@ metadata:
 - [out-of-scope.md](./references/out-of-scope.md) → `.agents/skills/workflow/references/out-of-scope.md`
 
 "기타" 이슈 트래커의 경우 사용자가 설명한 내용을 바탕으로 `.agents/skills/workflow/references/issue-tracker.md`를 처음부터 작성하세요.
+
+**4) 호스트 PR/MR 템플릿 파일 작성:**
+
+1단계에서 기존 PR/MR 템플릿을 찾지 못했고 이슈 트래커가 GitHub, GitLab, Forgejo/Gitea이면, PR 생성 화면에 본문이 자동으로 채워지도록 [pull-request.md](./references/pull-request.md)의 템플릿 코드 블록(```` ```markdown ```` 안의 내용만)을 호스트별 경로에 UTF-8(BOM 없음)로 작성하세요. 로컬 마크다운·기타 트래커에서는 만들지 않습니다.
+
+- **GitHub**: `.github/PULL_REQUEST_TEMPLATE.md`
+- **GitLab**: `.gitlab/merge_request_templates/Default.md`
+- **Forgejo**: `.forgejo/PULL_REQUEST_TEMPLATE.md`
+- **Gitea**: `.gitea/PULL_REQUEST_TEMPLATE.md` (Forgejo와 Gitea를 구분할 수 없으면 두 호스트가 모두 읽는 이 경로를 사용)
 
 ### 6. 완료 안내
 
