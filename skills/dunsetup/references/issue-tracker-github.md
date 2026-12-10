@@ -12,6 +12,7 @@
 - **열린 블로커 수 확인**: `gh api repos/<owner>/<repo>/issues/<n> --jq .issue_dependencies_summary.blocked_by` (열린 블로커 수만 반환하며 `0`이면 바로 착수 가능). `gh issue view <n> --json blockedBy`는 닫힌 블로커도 함께 반환하므로 `--jq '[.blockedBy.nodes[] | select(.state == "OPEN")] | length'`로 필터링하세요.
 - **이슈 댓글 작성**: `gh issue comment <number> --body "..."`. 이미지·동영상은 `--attach <파일>`로 첨부합니다(여러 파일은 플래그 반복).
 - **라벨 추가 / 제거**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`. 이슈·PR에 라벨을 붙일 때(이슈 생성 시 `--label` 포함) 트래커에 아직 없는 라벨이면 먼저 `gh label create "..."`로 생성합니다.
+- **담당자 지정 (할당)**: `gh issue edit <number> --add-assignee @me`.
 - **이슈 닫기**: `gh issue comment <number> --body "..."`로 설명을 먼저 남긴 뒤 `gh issue close <number>`로 닫으세요. 이미 닫힌 이슈에 `gh issue close --comment`를 실행하면 댓글이 누락된 채 종료 코드 `0`으로 끝납니다.
 
 저장소는 `git remote -v`에서 추론하며, 클론 내부에서 실행하면 `gh`가 자동으로 감지합니다.
