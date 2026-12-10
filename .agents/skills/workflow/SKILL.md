@@ -3,6 +3,8 @@ name: workflow
 description: >-
   이 저장소에서 에이전트가 수행하는 모든 작업의 지침이다.
   작업을 시작하기 전에 항상 읽고, 이슈 트래커, 이슈 분류, 커밋 메시지, PR, 도메인 문서(.agents/docs/) 소비 규칙을 따른다.
+metadata:
+  internal: true
 ---
 
 # 프로젝트 워크플로
