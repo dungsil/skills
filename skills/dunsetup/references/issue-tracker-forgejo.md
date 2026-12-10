@@ -12,6 +12,7 @@
 - **열린 블로커 수 확인**: `gt issue view <n> --json blocked_by --jq '[.blocked_by[] | select(.state == "open")] | length'` (`0`이면 바로 착수 가능).
 - **이슈 댓글 작성**: `gt issue comment <number> --body "..."`. 파일은 `--attachment <파일>`로 첨부합니다(여러 파일은 플래그 반복).
 - **라벨 추가 / 제거**: `gt issue edit <number> --add-label "..."` / `--remove-label "..."`. 이슈·PR에 라벨을 붙일 때(이슈 생성 시 `--label` 포함) 트래커에 아직 없는 라벨이면 먼저 `gt label create "..."`로 생성합니다.
+- **담당자 지정 (할당)**: `gt issue edit <number> --add-assignee @me`.
 - **이슈 닫기**: `gt issue comment <number> --body "..."`로 설명을 남긴 뒤 `gt issue close <number>`를 실행하세요(열린 이슈에서는 `gt issue close <number> --comment "..."`도 가능).
 
 저장소는 `git remote -v`에서 추론하며, 클론 내부에서 실행하면 `gt`가 자동으로 감지합니다. 세션에서 첫 이슈를 생성하기 전에 `gt repo view --json full_name`으로 대상 저장소가 맞는지 확인하고, 사용자의 작업 대상이 아닌 `dungsil/skills` 저장소에는 이슈를 등록하지 마세요.

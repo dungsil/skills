@@ -9,6 +9,7 @@
 - **이슈 목록 조회**: 적절한 `--label` 필터와 함께 `glab issue list -O json`을 실행하세요.
 - **이슈 댓글 작성**: `glab issue note <number> --message "..."`. GitLab에서는 댓글을 "note"라고 부릅니다. 파일은 `--attach <파일>`로 첨부합니다(여러 파일은 플래그 반복).
 - **라벨 추가 / 제거**: `glab issue update <number> --label "..."` / `--unlabel "..."`. 여러 라벨은 쉼표로 구분하거나 플래그를 반복해 지정합니다. 이슈·MR에 라벨을 붙일 때(이슈 생성 시 `--label` 포함) 트래커에 아직 없는 라벨이면 먼저 `glab label create --name "..."`로 생성합니다.
+- **담당자 지정 (할당)**: `glab issue update <number> --assignee @me`.
 - **이슈 닫기**: `glab issue close <number>`. `glab issue close`는 종료 댓글 옵션을 받지 않으므로, 먼저 `glab issue note <number> --message "..."`로 설명을 남긴 뒤 닫으세요.
 - **머지 리퀘스트(Merge Request)**: GitLab에서는 PR을 "merge request(MR)"라고 부릅니다. `gh pr ...`에서 `pr` 대신 `mr`을, `comment`/`--body` 대신 `note`/`--message`를 쓰는 형태로 `glab mr create`, `glab mr view`, `glab mr note` 등을 사용하세요.
 
