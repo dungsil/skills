@@ -21,3 +21,6 @@ Desktop.ini
 # Temp / scratch
 *.tmp
 *.log
+
+# Node
+node_modules/

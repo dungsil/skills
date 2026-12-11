@@ -1,6 +1,7 @@
 ---
 name: code-review
-description: 특정 기준점(커밋, 브랜치, 태그, merge-base) 이후의 변경분을 두 가지 축(Standards: 저장소 코딩 표준 및 코드 스멜 준수 여부 / Spec: 원본 이슈·스펙 충실 구현 여부)으로 병렬 서브에이전트에서 리뷰하고 나란히 보고한다. 브랜치, PR, 작업 중인 변경분 리뷰나 "X 이후 변경 리뷰" 요청 시 사용한다.
+description: >-
+  특정 기준점(커밋, 브랜치, 태그, merge-base) 이후의 변경분을 두 가지 축(Standards: 저장소 코딩 표준 및 코드 스멜 준수 여부 / Spec: 원본 이슈·스펙 충실 구현 여부)으로 병렬 서브에이전트에서 리뷰하고 나란히 보고한다. 브랜치, PR, 작업 중인 변경분 리뷰나 "X 이후 변경 리뷰" 요청 시 사용한다.
 metadata:
   credits:
     - skill: code-review
