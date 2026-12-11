@@ -36,6 +36,7 @@ metadata:
 
 - PR(GitLab은 MR) 제목은 [커밋 메시지](#커밋-메시지) 규칙을 따릅니다.
 - PR 본문은 한국어로 작성하고 [references/pull-request.md](./references/pull-request.md)의 템플릿을 따릅니다.
+- 리뷰 피드백을 반영해 푸시한 뒤에는 CI 통과 여부와 관계없이 바로 리뷰어에게 재리뷰를 요청합니다.
 
 ## 도메인 문서
 
