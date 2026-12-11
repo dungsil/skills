@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: 에이전트가 읽는 문서를 작성하는 기준을 제공한다. 스킬을 만들거나 수정할 때, 또는 AGENTS.md나 CLAUDE.md를 수정할 때 사용한다.
+description: 에이전트가 소비하는 문서 작성 가이드. 스킬을 새로 만들거나 수정할 때, 또는 AGENTS.md나 CLAUDE.md를 편집할 때 사용한다.
 metadata:
   credits:
     - skill: writing-for-agents

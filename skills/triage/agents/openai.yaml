@@ -1,0 +1,5 @@
+interface:
+  display_name: "Triage"
+  short_description: "이슈와 외부 PR을 상태 역할에 따라 분류·검증하고 작업 명세서 작성"
+policy:
+  allow_implicit_invocation: false

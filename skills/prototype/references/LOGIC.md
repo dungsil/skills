@@ -55,7 +55,7 @@
 
 ### 5. 결론 및 프로토타입 보존
 
-질문에 답이 나면 [SKILL.md](../SKILL.md)의 규칙에 따라 결론과 프로토타입을 기록하세요. 검증된 순수 로직 모듈은 실제 코드베이스로 흡수하고, 단일 HTML 셸은 동작 화면의 스크린샷과 mp4 동영상으로 SKILL.md의 보존 위치(관련 이슈 댓글, 위키, 또는 `.agents/scratch/<feature-slug>/prototype/`)에 남깁니다.
+질문에 답이 나면 [SKILL.md](../SKILL.md)의 규칙에 따라 결론과 프로토타입을 기록하세요. 검증된 순수 로직 모듈은 실제 코드베이스로 흡수하고, 단일 HTML 셸은 동작 화면의 스크린샷과 mp4 동영상으로 SKILL.md의 보존 위치(관련 이슈 댓글·새 이슈, 또는 `.agents/scratch/<feature-slug>/prototype/`)에 남깁니다.
 
 ## 안티패턴
 

@@ -7,9 +7,6 @@ metadata:
     - skill: setup-matt-pocock-skills
       author: Matt Pocock
       url: "https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills"
-    - skill: triage
-      author: Matt Pocock
-      url: "https://github.com/mattpocock/skills/tree/main/skills/engineering/triage"
     - skill: pr
       author: Matt Pocock
       url: "https://github.com/mattpocock/skills/tree/main/skills/engineering/pr"
@@ -24,7 +21,7 @@ metadata:
 엔지니어링 스킬들이 전제로 하는 저장소별 초기 작업 지침(`AGENTS.md`)과 프로젝트 전용 `workflow` 스킬(`.agents/skills/workflow/`)을 구성합니다:
 
 - **이슈 트래커**: 이슈와 스펙을 관리하는 위치 (GitHub, GitLab, Forgejo/Gitea, 로컬 마크다운 등)
-- **이슈 분류**: 이슈·PR을 상태 역할로 나누는 절차와 라벨 문자열. `workflow` 스킬에 포함됩니다.
+- **이슈 분류**: 이슈·PR 분류용 라벨 문자열과 `/triage` 스킬 참조. `workflow` 스킬에 포함됩니다.
 - **커밋 메시지**: Conventional Commits 기반 커밋 메시지 규칙. `workflow` 스킬에 포함됩니다.
 - **PR**: PR(GitLab은 MR) 제목·본문 규칙과 본문 템플릿. `workflow` 스킬에 포함됩니다.
 - **도메인 문서**: `.agents/docs/` 하위의 `GLOSSARY.md` 및 `adr/` 위치와 이를 읽는 소비 규칙
@@ -68,7 +65,7 @@ metadata:
   - 자체 호스팅 도메인 등 URL만으로 호스트 종류(GitLab vs Forgejo/Gitea vs 기타)를 판별할 수 없을 때
   - 원격 저장소와 `.scratch/` 또는 `.agents/scratch/`가 함께 있어 원격 이슈 트래커와 로컬 마크다운 중 어느 쪽을 쓸지 모호할 때
 
-> 설명 (질문 시에만 제시): "이슈 트래커"는 이 저장소의 이슈가 관리되는 위치입니다. `to-tickets`, `to-spec`, 그리고 `workflow` 스킬의 이슈 분류가 이곳을 읽고 쓰며, `gh issue create` / `glab issue create` / `gt issue create`를 호출할지, `.agents/scratch/` 아래에 마크다운 파일을 작성할지, 혹은 별도 워크플로우를 따를지 알아야 합니다. 실제로 이 저장소의 작업을 추적할 위치를 선택하세요.
+> 설명 (질문 시에만 제시): "이슈 트래커"는 이 저장소의 이슈가 관리되는 위치입니다. `to-tickets`, `to-spec`, 그리고 `/triage` 스킬이 이곳을 읽고 쓰며, `gh issue create` / `glab issue create` / `gt issue create`를 호출할지, `.agents/scratch/` 아래에 마크다운 파일을 작성할지, 혹은 별도 워크플로우를 따를지 알아야 합니다. 실제로 이 저장소의 작업을 추적할 위치를 선택하세요.
 
 질문 시 선택지(`.scratch/` 또는 `.agents/scratch/`가 이미 있고 원격이 없으면 로컬 마크다운을 기본 추천):
 
@@ -90,7 +87,7 @@ metadata:
 
 - `AGENTS.md`에 추가·갱신할 `workflow` 스킬 탐색 포인터
 - `.agents/skills/workflow/SKILL.md` 본문
-- `.agents/skills/workflow/references/issue-tracker.md`, `.agents/skills/workflow/references/issue-labels.md`, `.agents/skills/workflow/references/triage.md`, `.agents/skills/workflow/references/pull-request.md`(기존 PR/MR 템플릿이 없을 때), `.agents/skills/workflow/references/agent-brief.md`, `.agents/skills/workflow/references/out-of-scope.md` 본문
+- `.agents/skills/workflow/references/issue-tracker.md`, `.agents/skills/workflow/references/issue-labels.md`, `.agents/skills/workflow/references/pull-request.md`(기존 PR/MR 템플릿이 없을 때) 본문
 - 호스트 PR/MR 템플릿 파일 경로와 본문(기존 PR/MR 템플릿이 없고 이슈 트래커가 GitHub, GitLab, Forgejo/Gitea일 때)
 
 `issue-labels.md` 초안은 시드의 스킬 표준 이름만 보여주세요. 레거시 라벨 열은 다음 단계에서 붙입니다.
@@ -128,7 +125,7 @@ metadata:
 
 도메인 문서 섹션은 1단계와 도메인 문서 질문에서 확정한 레이아웃만 남기세요. 단일 컨텍스트이면 `### 멀티 컨텍스트` 절을 삭제하고, 멀티 컨텍스트이면 `### 단일 컨텍스트` 절을 삭제합니다. `references/domain.md`는 만들지 마세요.
 
-`## 이슈 분류`는 시드의 짧은 포인터를 유지하세요. 절차 본문은 [triage.md](./references/triage.md)를 `references/triage.md`로 복사하고, 별도 `triage` 스킬은 만들지 마세요.
+`## 이슈 분류`는 독립된 `/triage` 스킬을 가리키는 시드의 짧은 참조를 유지하세요.
 
 `## 커밋 메시지`는 1단계에서 기존 규칙을 찾았다면 시드 항목 대신 그 규칙이 있는 파일을 가리키는 한 줄로 바꾸고(`CLAUDE.md`의 규칙은 4단계에서 `AGENTS.md`로 합쳐지므로 `AGENTS.md`를 가리킵니다), 없으면 시드 내용을 유지하세요. `## PR`의 본문 템플릿 링크는 1단계에서 기존 PR/MR 템플릿을 찾았다면 그 템플릿 파일(여러 개면 그 디렉터리)을 가리키게 바꾸고 `references/pull-request.md`는 만들지 마세요. 없으면 [pull-request.md](./references/pull-request.md)를 `references/pull-request.md`로 복사하세요. 별도 `pull-request` 스킬은 만들지 마세요.
 
@@ -143,10 +140,7 @@ metadata:
 - [issue-tracker-forgejo.md](./references/issue-tracker-forgejo.md) → `.agents/skills/workflow/references/issue-tracker.md` (Forgejo / Gitea, `gt` > `tea`)
 - [issue-tracker-local.md](./references/issue-tracker-local.md) → `.agents/skills/workflow/references/issue-tracker.md` (로컬 마크다운)
 - [issue-labels.md](./references/issue-labels.md) → `.agents/skills/workflow/references/issue-labels.md`
-- [triage.md](./references/triage.md) → `.agents/skills/workflow/references/triage.md`
 - [pull-request.md](./references/pull-request.md) → `.agents/skills/workflow/references/pull-request.md` (기존 PR/MR 템플릿이 없을 때)
-- [agent-brief.md](./references/agent-brief.md) → `.agents/skills/workflow/references/agent-brief.md`
-- [out-of-scope.md](./references/out-of-scope.md) → `.agents/skills/workflow/references/out-of-scope.md`
 
 "기타" 이슈 트래커의 경우 사용자가 설명한 내용을 바탕으로 `.agents/skills/workflow/references/issue-tracker.md`를 처음부터 작성하세요.
 
@@ -158,6 +152,10 @@ metadata:
 - **GitLab**: `.gitlab/merge_request_templates/Default.md`
 - **Forgejo**: `.forgejo/PULL_REQUEST_TEMPLATE.md`
 - **Gitea**: `.gitea/PULL_REQUEST_TEMPLATE.md` (Forgejo와 Gitea를 구분할 수 없으면 두 호스트가 모두 읽는 이 경로를 사용)
+
+**5) `.gitignore` 예외 확인:**
+
+저장소 루트의 `.gitignore`에 `.agents/*`처럼 `.agents/` 디렉터리 전체를 무시하는 규칙이 있다면, `.agents/docs/` 아래의 도메인 문서(`GLOSSARY.md`, `adr/`, `out-of-scope/`)와 `.agents/skills/workflow/`가 Git에 추적될 수 있도록 `!.agents/docs/` 및 `!.agents/skills/workflow/` 예외 규칙이 포함되어 있는지 확인하고 누락되어 있으면 추가하세요.
 
 ### 6. 완료 안내
 

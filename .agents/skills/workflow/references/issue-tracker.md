@@ -13,7 +13,7 @@ origin 원격이 연결되어 있지 않은 작업 공간에서는 `gh` 명령�
 - **블로킹 (의존성)**: GitHub의 **네이티브 이슈 의존성**을 표준 표현으로 사용합니다. `gh issue create --blocked-by <n>,<n> ...` 또는 `gh issue edit <child> --add-blocked-by <blocker>` (`gh` 2.94+)로 연결하세요. 구버전 `gh`에서는 `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`를 사용합니다(여기서 `<blocker-db-id>`는 `#번호`나 `node_id`가 아니라 `gh api repos/<owner>/<repo>/issues/<n> --jq .id`로 조회한 숫자형 **데이터베이스 ID**입니다). 네이티브 의존성을 쓸 수 없는 환경에서는 하위 이슈 본문 첫머리에 `선행 이슈: #<n>, #<n>` 줄로 폴백하세요. 모든 블로커가 닫히면 티켓의 블로킹이 해제됩니다.
 - **열린 블로커 수 확인**: `gh api repos/<owner>/<repo>/issues/<n> --jq .issue_dependencies_summary.blocked_by` (열린 블로커 수만 반환하며 `0`이면 바로 착수 가능). `gh issue view <n> --json blockedBy`는 닫힌 블로커도 함께 반환하므로 `--jq '[.blockedBy.nodes[] | select(.state == "OPEN")] | length'`로 필터링하세요.
 - **이슈 댓글 작성**: `gh issue comment <number> --body "..."`. 이미지·동영상은 `--attach <파일>`로 첨부합니다(여러 파일은 플래그 반복).
-- **라벨 추가 / 제거**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
+- **라벨 추가 / 제거**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`. 이슈·PR에 라벨을 붙일 때(이슈 생성 시 `--label` 포함) 트래커에 아직 없는 라벨이면 먼저 `gh label create "..."`로 생성합니다.
 - **담당자 지정 (할당)**: `gh issue edit <number> --add-assignee @me`.
 - **이슈 닫기**: `gh issue comment <number> --body "..."`로 설명을 먼저 남긴 뒤 `gh issue close <number>`로 닫으세요. 이미 닫힌 이슈에 `gh issue close --comment`를 실행하면 댓글이 누락된 채 종료 코드 `0`으로 끝납니다.
 
@@ -23,7 +23,7 @@ origin 원격이 연결되어 있지 않은 작업 공간에서는 `gh` 명령�
 
 ## 이슈 분류 표면으로서의 Pull Request
 
-**PRs as a request surface: no.** _(외부 PR을 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. [triage.md](./triage.md)가 이 플래그를 읽습니다.)_
+**PRs as a request surface: no.** _(외부 PR을 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. `/triage` 스킬이 이 플래그를 읽습니다.)_
 
 `yes`로 설정된 경우 PR도 이슈와 동일한 라벨·상태 흐름을 따르며 `gh pr` 명령을 사용합니다:
 
@@ -32,6 +32,14 @@ origin 원격이 연결되어 있지 않은 작업 공간에서는 `gh` 명령�
 - **댓글 / 라벨 / 닫기**: `gh pr comment`, `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
 
 GitHub는 이슈와 PR이 번호 공간을 공유하므로 `#42`만 주어지면 둘 중 하나일 수 있습니다. `gh pr view 42`로 먼저 확인하고 실패하면 `gh issue view 42`로 폴백하세요.
+
+## 위키 게시 (Wiki)
+
+`research` 스킬 등에서 관련 이슈가 없을 때 저장소 위키에 문서를 게시하는 절차입니다:
+
+1. `gh repo view --json hasWikiEnabled,url --jq '{wiki: .hasWikiEnabled, url: .url}'`로 위키 활성화 여부와 저장소 URL을 확인합니다.
+2. 위키가 활성화되어 있으면 시스템 임시 디렉터리(`mktemp -d`)에 `<url>.wiki.git`을 클론하고 `<주제-slug>.md` 파일을 작성·갱신한 뒤 커밋·푸시하고 임시 디렉터리를 삭제합니다. (위키가 비어 있어 첫 클론이 실패하면 GitHub 웹에서 첫 위키 페이지를 한 번 초기화해야 합니다.)
+3. 위키가 비활성화되어 있거나 위키 푸시에 실패하면 브랜치에 커밋하지 말고 새 GitHub 이슈를 생성해 조사 결과를 게시하고 그 URL을 알립니다.
 
 ## 스킬에서 "이슈 트래커에 게시(publish to the issue tracker)"라고 할 때
 
