@@ -69,6 +69,17 @@ skills/
   ./scripts/sync-skills.sh --clean    # 링크 모두 해제
   ```
 
+### Claude Code 내장 스킬과의 이름 충돌
+Claude Code에는 `code-review` 등 이 저장소의 스킬과 이름이 같은 내장 스킬이 있어, 같은 이름으로 호출하면 내장 스킬이 대신 실행될 수 있습니다. `~/.claude/settings.json`에 `"disableBundledSkills": true`를 설정해 내장 스킬을 끄면 각 이름이 이 저장소의 스킬 하나만 가리킵니다(다른 스킬이 이름으로 호출할 때 포함).
+
+### 프런트매터 검사
+`SKILL.md`를 추가·수정한 뒤에는 스킬 설치 도구(`npx skills`)와 같은 YAML 파서로 프런트매터를 검사합니다. 값에 `: `가 들어가거나 YAML 지시 문자로 시작하면 따옴표나 `>-` 블록으로 감싸세요.
+
+```bash
+npm install                 # 최초 1회
+npm run check-frontmatter
+```
+
 ## 4. 에이전트 작업 및 운영 원칙
 
 - **작업 정책과 스킬 본문 구분**: 질문·대화를 통해 확인한 에이전트의 작업 방식이나 기본 정책을 사용자가 지시한 스킬 본문 내용과 혼동해 `SKILL.md`에 적어 넣지 않습니다. 스킬에 넣을 지침인지 불분명하면 추측하지 않고 먼저 질문합니다.

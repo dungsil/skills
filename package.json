@@ -1,0 +1,11 @@
+{
+  "name": "dungsil-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-frontmatter": "node scripts/check-frontmatter.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
