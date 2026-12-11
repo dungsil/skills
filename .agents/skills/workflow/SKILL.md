@@ -15,7 +15,7 @@ metadata:
 
 ## 이슈 라벨
 
-이슈 분류 역할과 웨이파인더 유형의 트래커 라벨은 [references/issue-labels.md](./references/issue-labels.md)를 따른다.
+이슈 분류 역할, 스펙 유형, 웨이파인더 유형의 트래커 라벨은 [references/issue-labels.md](./references/issue-labels.md)를 따른다.
 
 ## 이슈 분류
 
