@@ -17,7 +17,7 @@
 
 ## 이슈 분류 표면으로서의 Merge Request
 
-**MRs as a request surface: no.** _(외부 머지 리퀘스트를 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. [triage.md](./triage.md)가 이 플래그를 읽습니다.)_
+**MRs as a request surface: no.** _(외부 머지 리퀘스트를 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. `/triage` 스킬이 이 플래그를 읽습니다.)_
 
 `yes`로 설정된 경우 MR도 이슈와 동일한 라벨·상태 흐름을 따르며 `glab mr` 명령을 사용합니다:
 
@@ -26,6 +26,13 @@
 - **댓글 / 라벨 / 닫기**: `glab mr note`, `glab mr update --label`/`--unlabel`, `glab mr close`.
 
 GitHub와 달리 GitLab은 이슈(`#42`)와 MR(`!42`)의 번호 공간이 분리되어 있습니다.
+
+## 위키 게시 (Wiki)
+
+`research` 스킬 등에서 관련 이슈가 없을 때 저장소 위키에 문서를 게시하는 절차입니다:
+
+1. `glab api --method POST projects/:id/wikis -f title="<주제-slug>" -f content="<본문>"`(기존 페이지 갱신은 `--method PUT projects/:id/wikis/<slug>`)로 위키 페이지를 생성·갱신합니다. 본문이 길거나 파일 기반 편집이 필요하면 시스템 임시 디렉터리(`mktemp -d`)에 `<repo-url>.wiki.git`을 클론해 `<주제-slug>.md`를 커밋·푸시한 뒤 임시 디렉터리를 삭제합니다.
+2. 위키가 비활성화되어 있거나 API·푸시에 실패하면 브랜치에 커밋하지 말고 새 GitLab 이슈를 생성해 조사 결과를 게시하고 그 URL을 알립니다.
 
 ## 스킬에서 "이슈 트래커에 게시(publish to the issue tracker)"라고 할 때
 

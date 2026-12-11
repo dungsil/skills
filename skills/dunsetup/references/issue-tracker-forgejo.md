@@ -26,7 +26,7 @@
 
 ## 이슈 분류 표면으로서의 Pull Request
 
-**PRs as a request surface: no.** _(외부 PR을 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. [triage.md](./triage.md)가 이 플래그를 읽습니다.)_
+**PRs as a request surface: no.** _(외부 PR을 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. `/triage` 스킬이 이 플래그를 읽습니다.)_
 
 `yes`로 설정된 경우 PR도 이슈와 동일한 라벨·상태 흐름을 따르며 `gt pr` 명령(미설치 시 `tea pulls`)을 사용합니다:
 
@@ -35,6 +35,14 @@
 - **댓글 / 라벨 / 닫기**: `gt pr comment`, `gt pr edit --add-label`/`--remove-label`, `gt pr close`.
 
 Forgejo/Gitea는 GitHub처럼 이슈와 PR이 번호 공간을 공유하므로 `#42`만 주어지면 `gt pr view 42`로 먼저 확인하고 실패하면 `gt issue view 42`로 폴백하세요.
+
+## 위키 게시 (Wiki)
+
+`research` 스킬 등에서 관련 이슈가 없을 때 저장소 위키에 문서를 게시하는 절차입니다:
+
+1. `git remote get-url origin`으로 얻은 저장소 URL(`.git` 제거) 뒤에 `.wiki.git`을 붙여 시스템 임시 디렉터리(`mktemp -d`)에 클론합니다.
+2. 임시 디렉터리에서 `<주제-slug>.md` 파일을 작성·갱신한 뒤 커밋·푸시하고 임시 디렉터리를 삭제합니다.
+3. 위키가 비활성화되어 있거나 클론·푸시에 실패하면 브랜치에 커밋하지 말고 새 Forgejo/Gitea 이슈를 생성해 조사 결과를 게시하고 그 URL을 알립니다.
 
 ## 스킬에서 "이슈 트래커에 게시(publish to the issue tracker)"라고 할 때
 

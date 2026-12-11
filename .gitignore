@@ -1,5 +1,6 @@
 # Orca / local agent runtime state
 .agents/*
+!.agents/docs/
 !.agents/skills/
 .agents/skills/*
 !.agents/skills/workflow/

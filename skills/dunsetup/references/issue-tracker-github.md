@@ -2,6 +2,8 @@
 
 이 저장소의 이슈와 스펙은 GitHub Issues에서 관리합니다. 모든 작업에 `gh` CLI를 사용하세요.
 
+origin 원격이 연결되어 있지 않은 작업 공간에서는 `gh` 명령에 `-R <owner>/<repo>`로 대상 저장소를 명시하세요.
+
 ## 컨벤션
 
 - **이슈 생성**: `gh issue create --title "..." --body "..."`. 여러 줄 본문은 heredoc이나 `--body-file`을 사용하세요.
@@ -21,7 +23,7 @@
 
 ## 이슈 분류 표면으로서의 Pull Request
 
-**PRs as a request surface: no.** _(외부 PR을 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. [triage.md](./triage.md)가 이 플래그를 읽습니다.)_
+**PRs as a request surface: no.** _(외부 PR을 기능 요청으로 취급하는 저장소라면 `yes`로 변경하세요. `/triage` 스킬이 이 플래그를 읽습니다.)_
 
 `yes`로 설정된 경우 PR도 이슈와 동일한 라벨·상태 흐름을 따르며 `gh pr` 명령을 사용합니다:
 
@@ -30,6 +32,14 @@
 - **댓글 / 라벨 / 닫기**: `gh pr comment`, `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
 
 GitHub는 이슈와 PR이 번호 공간을 공유하므로 `#42`만 주어지면 둘 중 하나일 수 있습니다. `gh pr view 42`로 먼저 확인하고 실패하면 `gh issue view 42`로 폴백하세요.
+
+## 위키 게시 (Wiki)
+
+`research` 스킬 등에서 관련 이슈가 없을 때 저장소 위키에 문서를 게시하는 절차입니다:
+
+1. `gh repo view --json hasWikiEnabled,url --jq '{wiki: .hasWikiEnabled, url: .url}'`로 위키 활성화 여부와 저장소 URL을 확인합니다.
+2. 위키가 활성화되어 있으면 시스템 임시 디렉터리(`mktemp -d`)에 `<url>.wiki.git`을 클론하고 `<주제-slug>.md` 파일을 작성·갱신한 뒤 커밋·푸시하고 임시 디렉터리를 삭제합니다. (위키가 비어 있어 첫 클론이 실패하면 GitHub 웹에서 첫 위키 페이지를 한 번 초기화해야 합니다.)
+3. 위키가 비활성화되어 있거나 위키 푸시에 실패하면 브랜치에 커밋하지 말고 새 GitHub 이슈를 생성해 조사 결과를 게시하고 그 URL을 알립니다.
 
 ## 스킬에서 "이슈 트래커에 게시(publish to the issue tracker)"라고 할 때
 

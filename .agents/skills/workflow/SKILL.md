@@ -19,7 +19,7 @@ metadata:
 
 ## 이슈 분류
 
-이슈와 PR을 상태 역할에 따라 분류·검증한다. 절차는 [references/triage.md](./references/triage.md)를 따른다.
+외부 제보 이슈와 PR을 상태 역할에 따라 분류·검증할 때는 `/triage` 스킬을 사용한다(수동 호출 전용; 라벨은 [references/issue-labels.md](./references/issue-labels.md) 참고).
 
 ## 커밋 메시지
 
