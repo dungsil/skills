@@ -42,6 +42,9 @@ GitHub는 이슈와 PR이 번호 공간을 공유하므로 `#42`만 주어지면
 2. **답글**: `gh api --method POST repos/{owner}/{repo}/pulls/<pr>/comments/<comment-id>/replies -F body=@<file>` (짧은 평문은 `-f body="..."`)
    - **하지 말 것**: `gh pr review --comment`나 `in_reply_to` 없이 새 리뷰 코멘트를 만드는 방법. 같은 줄이어도 원 스레드에 답이 달리지 않고 새 스레드나 일반 코멘트가 생깁니다. GraphQL `addPullRequestReviewThreadReply`는 pending 리뷰에 붙어 제출 전까지 보이지 않을 수 있으므로 REST 답글 엔드포인트를 우선합니다.
 3. **확인**: `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/comments --jq '.[] | select(.in_reply_to_id == <comment-id>) | {id, path, line, in_reply_to_id}'`로 답글의 `in_reply_to_id`가 원 코멘트 `id`와 일치하는지 봅니다.
+4. **스레드 해결(resolve)**: 반영을 마친 스레드는 GraphQL로 해결합니다(REST 코멘트 `id`와 일치하는 `comments.nodes[].databaseId`를 가진 스레드의 `id`(`PRRT_...`)를 사용하며, 코멘트 `node_id`(`PRRC_...`)가 아님에 주의).
+   - 스레드 ID 조회: `gh api graphql --paginate -f query='query($owner: String!, $repo: String!, $pr: Int!, $endCursor: String) { repository(owner: $owner, name: $repo) { pullRequest(number: $pr) { reviewThreads(first: 100, after: $endCursor) { nodes { id isResolved comments(first: 100) { nodes { databaseId } } } pageInfo { hasNextPage endCursor } } } } }' -f owner="{owner}" -f repo="{repo}" -F pr=<pr>`
+   - 해결: `gh api graphql -f threadId="<thread-id>" -f query='mutation($threadId: ID!) { resolveReviewThread(input: {threadId: $threadId}) { thread { isResolved } } }'` (`isResolved: true` 확인)
 
 리뷰 본문(인라인이 아닌 요약)에 대한 답이나 전체 요약만 일반 PR 코멘트로 답니다.
 
@@ -54,15 +57,14 @@ GitHub는 이슈와 PR이 번호 공간을 공유하므로 `#42`만 주어지면
 3. 커밋합니다.
 4. PR head를 다시 확인합니다(`git ls-remote origin refs/heads/<branch>`). 리뷰를 받은 head에서 움직였으면 푸시하지 말고 사용자에게 알립니다.
 5. 푸시합니다(force push 금지).
-6. 지적마다 원 스레드에 답글을 답니다(위 1~3번 절차). 무엇을 바꿨는지, 어떤 테스트로 확인했는지, 못 한 것이 있으면 그 사실을 적습니다.
+6. 지적마다 원 스레드에 답글을 달고 반영을 마친 스레드는 해결(resolve)합니다(위 1~4번 절차). 무엇을 바꿨는지, 어떤 테스트로 확인했는지, 못 한 것이 있으면 그 사실을 적습니다.
 7. 리뷰를 다시 요청합니다: `gh pr edit <pr> --add-reviewer <리뷰어>`. 그다음 `gh pr view <pr> --json reviewRequests`로 요청이 들어갔는지 확인합니다.
 8. 사용자에게 한 번에 보고합니다. 반영 내용, 테스트 결과, 커밋, 답글 링크, 재요청 여부를 담습니다.
 
 이 흐름에서 하지 않는 것:
 
-- 스레드 해결(resolve)은 하지 않습니다. 리뷰어나 사용자가 판단합니다.
 - 리뷰가 승인이어도 병합하지 않습니다.
-- 지적에 동의하지 않거나 반영할 수 없으면 그 스레드에 이유를 답하고 넘어갑니다. 반영 방향 자체가 모호할 때만 멈추고 사용자에게 한 가지를 묻습니다.
+- 지적에 동의하지 않거나 반영할 수 없으면 그 스레드에 이유를 답하고 해결하지 않은 채 넘어갑니다. 반영 방향 자체가 모호할 때만 멈추고 사용자에게 한 가지를 묻습니다.
 
 ## 위키 게시 (Wiki)
 
