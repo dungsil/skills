@@ -34,6 +34,38 @@
 
 GitHub와 달리 GitLab은 이슈(`#42`)와 MR(`!42`)의 번호 공간이 분리되어 있습니다.
 
+## MR 리뷰에 답하기
+
+인라인 리뷰 지적에는 **그 지적의 스레드(discussion)에 답글로** 답합니다. 여러 지적의 답을 `glab mr note`나 노트 API(`projects/:id/merge_requests/<mr>/notes`) 하나로 몰아 달지 마세요. 스레드는 답이 없는 채 남아 미해결로 보이고, 리뷰어는 어느 답이 어느 지적에 대한 것인지 직접 맞춰 봐야 합니다. 답할 방법을 모르면 짐작으로 일반 노트를 달지 말고 아래 순서대로 확인하세요.
+
+1. **스레드 찾기**: `glab api --paginate projects/:id/merge_requests/<mr>/discussions | jq '.[] | select(.individual_note == false) | {discussion_id: .id, path: .notes[0].position.new_path, line: .notes[0].position.new_line, old_line: .notes[0].position.old_line, body: .notes[0].body}'` (또는 `glab mr note list <mr> -F json`)
+2. **답글 (1순위)**: `glab mr note create <mr> --reply <discussion-id> -m "..."`
+3. **폴백 / 파일 본문**: 구버전 `glab`에서 `--reply`를 지원하지 않거나 여러 줄 마크다운을 파일로 전달할 때는 Discussions API를 직접 호출합니다.
+   - `glab api --method POST projects/:id/merge_requests/<mr>/discussions/<discussion-id>/notes -F body=@<file>` (짧은 평문은 `-f body="..."`)
+   - **하지 말 것**: `--reply` 없는 `glab mr note`나 `POST .../merge_requests/<mr>/notes`. 원 스레드에 답이 달리지 않고 독립 노트가 새로 생깁니다.
+4. **확인**: `glab api projects/:id/merge_requests/<mr>/discussions/<discussion-id> | jq '{id, notes: [.notes[] | {id, author: .author.username}]}'`로 답글이 같은 `discussion_id` 아래에 추가되었는지 봅니다.
+5. **스레드 해결(resolve)**: 반영을 마친 스레드는 `glab api --method PUT projects/:id/merge_requests/<mr>/discussions/<discussion-id> -f resolved=true`로 해결합니다(또는 `glab mr note resolve <mr> <discussion-id>`).
+
+리뷰 본문(인라인이 아닌 요약)에 대한 답이나 전체 요약만 일반 MR 노트로 답니다.
+
+### 리뷰 반영 흐름 (사용자 확인 없이 끝까지)
+
+변경 요청 리뷰를 받으면 아래 단계를 **중간에 사용자 확인을 받지 않고** 이어서 진행합니다. 사용자는 단계마다 확인하지 않고, 끝난 뒤 결과 전체를 한 번 확인합니다. 단계 사이에 "진행할까요?"라고 묻지 마세요.
+
+1. 지적 하나하나를 반영합니다(가능하면 재현 테스트를 먼저 씁니다).
+2. 관련 빌드·테스트를 모두 실행해 통과를 확인합니다.
+3. 커밋합니다.
+4. MR head를 다시 확인합니다(`git ls-remote origin refs/heads/<branch>`). 리뷰를 받은 head에서 움직였으면 푸시하지 말고 사용자에게 알립니다.
+5. 푸시합니다(force push 금지).
+6. 지적마다 원 스레드에 답글을 달고 반영을 마친 스레드는 해결(resolve)합니다(위 1~5번 절차). 무엇을 바꿨는지, 어떤 테스트로 확인했는지, 못 한 것이 있으면 그 사실을 적습니다.
+7. 리뷰를 다시 요청합니다: `glab mr note <mr> --message "/request_review @<리뷰어>"` (단순 `glab mr update --reviewer`는 이미 리뷰한 리뷰어의 재요청을 트리거하지 않음; 퀵 액션 미지원 시 `glab api graphql`의 `mergeRequestReviewerRereview` 뮤테이션 사용). 그다음 `glab api graphql -F fullPath=:fullpath -f iid="<mr>" -f query='query($fullPath: ID!, $iid: String!) { project(fullPath: $fullPath) { mergeRequest(iid: $iid) { reviewers { nodes { username mergeRequestInteraction { reviewState } } } } } }'`로 해당 리뷰어의 `reviewState`가 `UNREVIEWED`로 바뀌었는지 확인합니다.
+8. 사용자에게 한 번에 보고합니다. 반영 내용, 테스트 결과, 커밋, 답글 링크, 재요청 여부를 담습니다.
+
+이 흐름에서 하지 않는 것:
+
+- 리뷰가 승인이어도 병합하지 않습니다.
+- 지적에 동의하지 않거나 반영할 수 없으면 그 스레드에 이유를 답하고 해결하지 않은 채 넘어갑니다. 반영 방향 자체가 모호할 때만 멈추고 사용자에게 한 가지를 묻습니다.
+
 ## 위키 게시 (Wiki)
 
 `research` 스킬 등에서 관련 이슈가 없을 때 저장소 위키에 문서를 게시하는 절차입니다:
