@@ -139,8 +139,8 @@ metadata:
 - [issue-tracker-gitlab.md](./references/issue-tracker-gitlab.md) → `.agents/skills/workflow/references/issue-tracker.md` (GitLab)
 - [issue-tracker-forgejo.md](./references/issue-tracker-forgejo.md) → `.agents/skills/workflow/references/issue-tracker.md` (Forgejo / Gitea, `gt` > `tea`)
 - [issue-tracker-local.md](./references/issue-tracker-local.md) → `.agents/skills/workflow/references/issue-tracker.md` (로컬 마크다운)
-- [issue-labels.md](./references/issue-labels.md) → `.agents/skills/workflow/references/issue-labels.md`
-- [pull-request.md](./references/pull-request.md) → `.agents/skills/workflow/references/pull-request.md` (기존 PR/MR 템플릿이 없을 때)
+- [issue-labels.md](./references/issue-labels.md) → `.agents/skills/workflow/references/issue-labels.md` (원격 트래커 저장소에서는 하단의 `## 로컬 마크다운 표기` 절을 제거합니다)
+- [pull-request.md](./references/pull-request.md) → `.agents/skills/workflow/references/pull-request.md` (기존 PR/MR 템플릿이 없을 때. 아래 4번에서 호스트 PR/MR 템플릿 파일을 함께 작성하는 경우, 템플릿 코드 블록을 중복 수록하지 말고 그 호스트 템플릿 파일 링크로 대체합니다)
 
 "기타" 이슈 트래커의 경우 사용자가 설명한 내용을 바탕으로 `.agents/skills/workflow/references/issue-tracker.md`를 처음부터 작성하세요.
 
