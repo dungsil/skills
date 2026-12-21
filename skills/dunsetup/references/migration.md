@@ -6,8 +6,8 @@
 
 Git 추적 중이면 `git mv`, 미추적이면 디렉터리 이동으로 옮깁니다.
 
-- `CLAUDE.md`만 있다면 `AGENTS.md`로 이름을 바꿉니다. 두 파일이 모두 있다면 `AGENTS.md` 하나로 병합합니다.
-- 루트의 `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`는 `.agents/docs/` 아래로 옮깁니다(`docs/adr/` → `.agents/docs/adr/`, 레거시 `CONTEXT.md`·`CONTEXT-MAP.md`는 각각 `.agents/docs/GLOSSARY.md`·`.agents/docs/GLOSSARY-MAP.md`로 개명). 멀티 컨텍스트용 `src/*/docs/adr/`도 확인합니다.
+- `CLAUDE.md`만 있다면 `AGENTS.md`로 이름을 바꿉니다. 두 파일이 모두 있다면 `AGENTS.md` 하나로 병합합니다. 둘 중 하나라도 심볼릭 링크면 먼저 대상을 확인해, 두 이름이 같은 실제 파일을 가리키면 이름 변경·병합 없이 그대로 둡니다. 링크를 거쳐 쓸 때는 `SKILL.md` 5단계의 링크 편집 규칙을 따릅니다.
+- 루트의 `GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`는 `.agents/docs/` 아래로 옮깁니다(`docs/adr/` → `.agents/docs/adr/`, 레거시 `CONTEXT.md`·`CONTEXT-MAP.md`는 각각 `.agents/docs/GLOSSARY.md`·`.agents/docs/GLOSSARY-MAP.md`로 개명). `CONTEXT.md`는 도메인 용어집일 때만 옮기고, 다른 용도(예: `CLAUDE.md`·`AGENTS.md`가 가리키는 에이전트 컨텍스트 파일)이면 제자리에 둡니다. 멀티 컨텍스트용 `src/*/docs/adr/`도 확인합니다.
 - 루트의 `.out-of-scope/`는 `.agents/docs/out-of-scope/`로 옮깁니다.
 - `docs/agents/` 또는 `.agents/docs/{domain,issue-tracker,triage-labels}.md`, `.agents/skills/workflow/`가 있으면 이전 경로의 `issue-tracker.md`는 `.agents/skills/workflow/references/` 아래로 이관합니다. `triage-labels.md`는 이관하지 않고 제거합니다. `issue-labels.md`는 아래 라벨 절의 결과로 새로 작성합니다. `domain.md`(또는 `.agents/skills/workflow/references/domain.md`)는 별도 파일로 두지 않고 `.agents/skills/workflow/SKILL.md`의 도메인 문서 섹션으로 통합한 뒤 제거합니다. 레거시 `CONTEXT` 참조가 있으면 `GLOSSARY`로 갱신합니다.
 - `.agents/skills/workflow/references/`에 과거 통합 구조의 `triage.md`, `agent-brief.md`(`AGENT-BRIEF.md`), `out-of-scope.md`(`OUT-OF-SCOPE.md`)가 남아 있으면 제거합니다(`triage`는 독립 스킬로 분리됨).
