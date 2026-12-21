@@ -46,14 +46,14 @@ const api = {
   createOrder: (data) => fetch('/orders', { method: 'POST', body: data }),
 };
 
-// BAD: 목(mock) 내부에 엔드포인트 분기 로직이 들어가야 함
+// BAD: 목업(mock) 내부에 엔드포인트 분기 로직이 들어가야 함
 const api = {
   fetch: (endpoint, options) => fetch(endpoint, options),
 };
 ```
 
 SDK 스타일의 이점:
-- 각 목이 하나의 명확한 데이터 형태만 반환함
+- 각 목업이 하나의 명확한 데이터 형태만 반환함
 - 테스트 셋업에 조건문 분기가 사라짐
 - 테스트가 어떤 외부 엔드포인트를 사용하는지 한눈에 드러남
 - 엔드포인트별 타입 안전성 확보
