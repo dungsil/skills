@@ -84,32 +84,42 @@ _existing() {
   if [[ "$value" == \'*\' ]]; then value="${value:1:${#value}-2}"; value="${value//"$sq"/\'}"
   elif [[ "$value" == \"*\" ]]; then
     value="${value:1:${#value}-2}"
-    [[ "$value" == *[\\\$\"]* ]] && return 1
+    [[ "$value" == *[\\\$\"]* ]] && return 2
   fi
   printf '%s' "$value"
 }
 
 ask() {
-  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc=0
-  current=$(_existing "$key" || true)
+  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc=0 existing_rc=0
+  current=$(_existing "$key") || existing_rc=$?
   p="  $s$BOLD$e$prompt$s$RESET$e "
   [[ -n "$current" ]] && p+="$s$DIM$e[Enter 입력 시 기존 값 유지]$s$RESET$e "
-  read -e -r -p "$p" input || rc=1
+  while :; do
+    input=""
+    read -e -r -p "$p" input || rc=1
+    (( existing_rc == 2 && !rc )) && [[ -z "$input" ]] || break
+    warn "${ENV_FILE}에 저장된 $key 값을 읽지 못했습니다. 다시 입력해 주세요"
+  done
   if (( rc )) && [[ -z "$input" ]]; then return 1; fi
   [[ -z "$input" && -n "$current" ]] && input="$current"
   printf -v "$key" '%s' "$input"
 }
 
 ask_secret() {
-  local key="$1" prompt="$2" current input rc=0
-  current=$(_existing "$key" || true)
-  if [[ -n "$current" ]]; then
-    printf '  %s%s%s %s[Enter 입력 시 기존 값 유지]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
-  else
-    printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
-  fi
-  read -rs input || rc=1
-  printf '\n'
+  local key="$1" prompt="$2" current input rc=0 existing_rc=0
+  current=$(_existing "$key") || existing_rc=$?
+  while :; do
+    if [[ -n "$current" ]]; then
+      printf '  %s%s%s %s[Enter 입력 시 기존 값 유지]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
+    else
+      printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
+    fi
+    input=""
+    read -rs input || rc=1
+    printf '\n'
+    (( existing_rc == 2 && !rc )) && [[ -z "$input" ]] || break
+    warn "${ENV_FILE}에 저장된 $key 값을 읽지 못했습니다. 다시 입력해 주세요"
+  done
   if (( rc )) && [[ -z "$input" ]]; then return 1; fi
   [[ -z "$input" && -n "$current" ]] && input="$current"
   printf -v "$key" '%s' "$input"
