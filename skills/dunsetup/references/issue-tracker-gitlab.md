@@ -13,22 +13,22 @@ GitLab Issues를 사용하며 `glab` CLI로 작업합니다(GitLab에서는 댓�
 
 ## 이슈 분류 표면으로서의 Merge Request
 
-**MRs as a request surface: no.** _(외부 MR을 기능 요청으로 취급하면 `yes`로 변경; `/triage`가 참조. `yes`일 때는 `glab mr view`/`diff`/`note`/`update`/`close` 및 `glab mr list -O json`에서 외부 기여자 MR 필터링. GitLab은 이슈 `#n`과 MR `!n`의 번호 공간이 분리됨.)_
+**MRs as a request surface: no.** _(외부 MR을 기능 요청으로 취급하면 `yes`로 변경; `/triage`가 참조. `yes`일 때는 `glab mr view`/`diff`/`note create --resolvable=false`/`update`/`close` 및 `glab mr list -O json`에서 외부 기여자 MR 필터링. GitLab은 이슈 `#n`과 MR `!n`의 번호 공간이 분리됨.)_
 
 ## MR 리뷰 스레드 답글
 
-인라인 리뷰 지적은 일반 MR 노트로 몰아 달지 말고 원 스레드(discussion)에 답합니다(요약 리뷰만 일반 MR 노트):
+인라인 리뷰 지적은 일반 MR 노트로 몰아 달지 말고 원 스레드(discussion)에 답합니다(요약 리뷰만 일반 MR 노트: `glab mr note create <mr> --resolvable=false -m "..."`):
 
 1. 조회: `glab api --paginate projects/:id/merge_requests/<mr>/discussions | jq '.[] | select(.individual_note == false) | {discussion_id: .id, path: .notes[0].position.new_path, line: .notes[0].position.new_line, old_line: .notes[0].position.old_line, body: .notes[0].body}'`
 2. 1순위: `glab mr note create <mr> --reply <discussion-id> -m "..."`
-3. 폴백·파일 본문: `glab api --method POST projects/:id/merge_requests/<mr>/discussions/<discussion-id>/notes -F body=@<file>` (`--reply` 없는 `glab mr note`나 `.../notes` 직접 전송 금지).
+3. 폴백·파일 본문: `glab api --method POST projects/:id/merge_requests/<mr>/discussions/<discussion-id>/notes -F body=@<file>` (`--reply` 없는 `glab mr note create`나 `.../notes` 직접 전송 금지).
 4. 확인·해결: 해당 `discussion_id`에 답글 추가 확인 후 `glab api --method PUT projects/:id/merge_requests/<mr>/discussions/<discussion-id> -f resolved=true` (또는 `glab mr note resolve <mr> <discussion-id>`).
 
 ### 리뷰 반영 흐름 (중간 확인 없이 끝까지)
 
 1. 지적별 반영(가능하면 재현 테스트 선행) → 관련 빌드·테스트 통과 → 커밋.
 2. `git ls-remote origin refs/heads/<branch>`로 head 변동 확인(움직였으면 푸시 중단 후 보고) → 일반 푸시(force push 금지).
-3. 지적마다 원 스레드 답글·해결 → `glab mr note <mr> --message "/request_review @<리뷰어>"` (`glab mr update --reviewer`는 재요청 미트리거; 퀵 액션 미지원 시 GraphQL `mergeRequestReviewerRereview`) 후 GraphQL `reviewers { nodes { username mergeRequestInteraction { reviewState } } }`에서 `UNREVIEWED` 확인 → 사용자에게 일괄 보고.
+3. 지적마다 원 스레드 답글·해결 → `glab mr note create <mr> --resolvable=false --message "/request_review @<리뷰어>"` (`--resolvable=false`로 일반 노트 게시, 기본값은 해결 대상 스레드; `glab mr update --reviewer`는 재요청 미트리거; 퀵 액션 미지원 시 GraphQL `mergeRequestReviewerRereview`) 후 GraphQL `reviewers { nodes { username mergeRequestInteraction { reviewState } } }`에서 `UNREVIEWED` 확인 → 사용자에게 일괄 보고.
 4. 승인이어도 자동 병합 금지, 동의 불가 항목은 스레드에 이유만 답하고 미해결 상태로 진행(방향 자체가 모호할 때만 1개 질문).
 
 ## 위키 게시 및 웨이파인더
